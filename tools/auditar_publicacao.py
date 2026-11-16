@@ -36,6 +36,16 @@ ALLOWED_PUBLIC_URLS = {
 }
 
 
+def is_allowed_public_example(description: str, value: str) -> bool:
+    """Allow only the exact marker/example used by the public sanitizer."""
+    if description == "E-mail":
+        return value == "usuario@example.com"
+    if description == "Possível segredo":
+        assignment = re.split(r"[:=]", value, maxsplit=1)
+        return len(assignment) == 2 and assignment[1].lstrip().lstrip("\"'") == "#&$&@&$&#@&"
+    return False
+
+
 def tracked_files() -> list[Path]:
     try:
         result = subprocess.run(
@@ -83,7 +93,7 @@ def main() -> int:
         for description, pattern in SUSPICIOUS_CONTENT_PATTERNS.items():
             for match in pattern.finditer(content):
                 value = match.group(0)
-                if value in ALLOWED_PUBLIC_URLS:
+                if value in ALLOWED_PUBLIC_URLS or is_allowed_public_example(description, value):
                     continue
                 line = content.count("\n", 0, match.start()) + 1
                 findings.append(

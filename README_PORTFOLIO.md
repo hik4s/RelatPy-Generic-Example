@@ -19,20 +19,20 @@ Gerar relatórios manualmente envolve escolher períodos, aguardar processamento
 | Controle da execução | [app_control.py](core/app_control.py) | Identificação e encerramento do worker |
 | Revisão de publicação | [auditoria](tools/auditar_publicacao.py) | Detecção de informações que não devem ser publicadas |
 
-Esses arquivos demonstram escolhas de implementação. A confiabilidade do fluxo completo ainda precisa ser comprovada por testes e demonstração reproduzível na versão pública.
+Esses arquivos demonstram escolhas de implementação. O demo independente já executa três downloads fictícios e verifica conteúdo e status em testes. Isso não comprova os fluxos privados nem cancelamento e recuperação de falhas.
 
 ## O que a versão pública ainda não comprova
 
-- Execução ponta a ponta a partir de um clone novo: falta a configuração de relatórios e um fluxo fictício.
+- Execução das entradas legadas: a configuração operacional não é distribuída. O demo independente funciona por `python -m demo.run`.
 - Funcionamento da entrada manual: há uma substituição sanitizada incompatível com o desempacotamento de credenciais.
 - Recuperação, cancelamento e download sob falhas: precisam de testes automatizados.
 - Economia de tempo, taxa de sucesso e uso em escala: não há medições públicas reproduzíveis.
 
 Esperas por estado são preferíveis a pausas fixas, mas precisam de prazo e tratamento de falha. Exemplos com espera ilimitada não devem ser usados como prova de confiabilidade.
 
-## Próxima demonstração proposta
+## Demonstração atual e evolução
 
-Um site local fictício deve permitir selecionar período, simular processamento, gerar um CSV e provocar uma falha controlada. O roteiro deve mostrar sucesso, timeout e cancelamento sem depender de credenciais, URLs ou dados de uma organização.
+O [demo local](docs/DEMO.md) já seleciona período, baixa três CSVs e registra status em um site fictício. A evolução é adicionar cenários de timeout, cancelamento e falha controlada sem dados de uma organização.
 
 Critério de aceite: uma pessoa consegue clonar, instalar e executar o exemplo seguindo o README, com testes e resultados observáveis.
 
